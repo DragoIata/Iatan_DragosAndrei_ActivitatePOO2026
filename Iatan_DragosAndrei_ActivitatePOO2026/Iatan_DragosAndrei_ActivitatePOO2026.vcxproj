@@ -139,7 +139,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ProiectCartezianActivitate.cpp" />
+    <ClCompile Include="..\ProiectJoculetActivitate.cpp" />
+    <ClCompile Include="..\ProiectSem4.cpp" />
+    <ClCompile Include="ProiectCartezianActivitate.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="ProiectCofetarieSeminar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </ClCompile>

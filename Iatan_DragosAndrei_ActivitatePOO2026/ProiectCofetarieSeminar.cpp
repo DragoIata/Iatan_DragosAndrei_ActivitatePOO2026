@@ -184,7 +184,7 @@ public:
 			for (int i = 0; i < c.nrProduse - 1; i++) {
 				out << c.preturi[i] << " grame, ";
 			}
-			out << c.preturi[c.nrProduse - 1] << "grame." << endl;
+			out << c.preturi[c.nrProduse - 1] << " grame." << endl;
 		}
 	}
 
