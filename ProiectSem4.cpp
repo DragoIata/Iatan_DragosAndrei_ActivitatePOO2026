@@ -34,7 +34,7 @@ public:
 	~Produs() {
 	}
 
-	virtual float getProcentReducere() = 0;
+	//virtual float getProcentReducere() = 0;
 };
 
 const float Produs::PRET_MINIM = 1;
@@ -87,18 +87,18 @@ public:
 };
 
 void main() {
-	//try {
-	//	Produs frigider(1, "Frigider", 0);
-	//}
-	//catch (ExceptieCustom e) {
-	//	cout << endl << e.what();
-	//}
-	//
-	//Produs frigider(1, "Frigider", 5000);
-	//frigider.afisare();
+	try {
+		Produs frigider(1, "Frigider", 0);
+	}
+	catch (ExceptieCustom e) {
+		cout << endl << e.what();
+	}
+	
+	Produs frigider(1, "Frigider", 5000);
+	frigider.afisare();
 
-	//ProdusRedus laptop(2, "Laptop", 6000, 10);
-	//laptop.afisare();
+	ProdusRedus laptop(2, "Laptop", 6000, 10);
+	laptop.afisare();
 
 	Produs* vectorProduse[3];
 	vectorProduse[0] = new ProdusRedus(1, "Paine", 2, 10);
