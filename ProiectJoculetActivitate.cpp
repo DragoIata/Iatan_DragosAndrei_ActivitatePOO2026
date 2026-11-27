@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string>
-
 using namespace std;
 
 class Exceptie : public exception {
@@ -59,45 +58,105 @@ public:
 	}
 };
 
+const char* afisZona(Zona z) {
+	switch (z) {
+	case Padure: return "Forest";
+	case Desert: return "Desert";
+	case Tundra: return "Swamp";
+	case Vulcan: return "Vulcan";
+	case Castel: return "Castel";
+	}
+}
+
+const char* afisRol(Rol r) {
+	switch (r) {
+	case Razboinic: return "Razboinic";
+	case Vrajitor: return "Vrajitor";
+	case Arcas: return "Arcas";
+	}
+}
+
+const char* afisTalent(Talent t) {
+	switch (t) {
+	case Agil: return "Agil";
+	case Indemanat: return "Indemanat";
+	case Oportunist: return "Oportunist";
+	case Academic: return "Academic";
+	}
+}
+
 class inamic {
 	string nume;
 	float viata;
 	float atac;
 };
 
-void Menu() {
-	cout << "--Aventura Orientata pe Obiect!--";
-	cout << endl << "[1] Incepe jocul";
-	cout << endl << "[2] Continua jocul";
-	cout << endl << "[3] Vizualizare Saves";
-	cout << endl << "[9] Sterge Saves";
-	cout << endl << "[0] Iesire";
-	cout << endl << "Introduce alegerea: ";
+class Nivel : public inamic {
+	int nrNivel, dificultate;
+	Zona zona;
 
+public:
+	Nivel(int nrNivel, int dificultate){
+		this->nrNivel = nrNivel;
+		this->dificultate = dificultate;
+	}
+
+	void PrezNivel() {
+		cout << endl << "[Nivelul " << this->nrNivel<<"]";
+		cout << endl << "[Zona:  " << this->zona << "]";
+		if (zona == 1) {
+			cout << endl << "[Auzi cum vantul trece prin frunzele copacilor pe masura ce batalia se intensifica.]";
+		}
+		else if (zona == 2) {
+			cout << endl << "[De la simturile ascutite de adrenalina, simti cum soarele iti arde pielea.]";
+		}else if (zona == 3) {
+			cout << endl << "[Sangele din vene care a inceput sa fluxeze mai repede iti aduce adapost in potriva frigului.]";
+		}else if (zona == 4) {
+			cout << endl << "[Caldura nu te mai afecteaza la fel de mult cand de gandesti cat de aproape esti de final.]";
+		}else if (zona == 5) {
+			cout << endl << "[Esti doar la un pas departe de a salva lumea!]";
+		}
+
+		//cout inamici
+	}
+
+	~Nivel() {};
+};
+
+void OptiuniLupta() {
 	int alegere;
+	cout << endl << "[Ce alegi sa faci?]";
+	cout << endl << "[1] Atac";
+	cout << endl << "[2] Abilitate";
+	cout << endl << "[3] Iteme";
+	cout << endl << "[4] Pauza";
+	cout << endl << "[0] Quit";
 	cin >> alegere;
-	switch (alegere) {
-	case 1: {
-		CrearePersonaj();
-	}
-	case 2:
-
-	case 3:
-
-	case 9:
-
-	case 0:
-		cout << "hai pa";
-		break;
-	default:
-		cout << "Alegere invalida";
-		break;
-	}
+	//switch (alegere) {
+	//case 1:
+	//	cout << endl << "Alege inamicul!";
+	//	cout << endl << "Ataci!";
+	//	break;
+	//case 2:
+	//case 3:
+	//case 4:
+	//case 0:
+	//}
 }
 
+void StartJoc() {
+	cout << endl << "A inceput jocul!";
+	int i, j;
+	for (i = 1;i <= 25;i++) {
+		j = i * 0.5;
+		Nivel nivel(i, j);
+		nivel.PrezNivel();
+		OptiuniLupta();
+	}
+}
 void CrearePersonaj() {
 	string nume;
-	int alegere, ident;
+	int alegere, ident=1;
 	cout << "Introdu numele: ";
 	getline(cin, nume);
 	cout << endl << "Alege rolul: ";
@@ -148,8 +207,8 @@ void CrearePersonaj() {
 	}
 	cout << endl << "Confirma alegerile: ";
 	cout << endl << "Nume: " << nume;
-	cout << endl << "Rol: " << rolul;
-	cout << endl << "Talent: " << talentul;
+	cout << endl << "Rol: " << afisRol(rolul);
+	cout << endl << "Talent: " << afisTalent(talentul);
 	cout << endl << "[1]Da";
 	cout << endl << "[2]Nu";
 	cout << endl << "Introduce alegerea: ";
@@ -159,6 +218,7 @@ void CrearePersonaj() {
 		cout << endl << "Alegerea a fost confirmata!";
 		ident++;
 		jucator Erou(ident, nume, 20, 1, "N/A", "N/A", rolul, talentul);
+		StartJoc();
 		break;
 	}
 	case 2:
@@ -166,6 +226,37 @@ void CrearePersonaj() {
 		break;
 	}
 }
+
+void Menu() {
+	cout << "--Aventura Orientata pe Obiect!--";
+	cout << endl << "[1] Incepe jocul";
+	cout << endl << "[2] Continua jocul";
+	cout << endl << "[3] Vizualizare Saves";
+	cout << endl << "[9] Sterge Saves";
+	cout << endl << "[0] Iesire";
+	cout << endl << "Introduce alegerea: ";
+
+	int alegere;
+	cin >> alegere;
+	switch (alegere) {
+	case 1: {
+		CrearePersonaj();
+	}
+	case 2:
+
+	case 3:
+
+	case 9:
+
+	case 0:
+		cout << "hai pa";
+		break;
+	default:
+		cout << "Alegere invalida";
+		break;
+	}
+}
+int jucator::nrSaves = 0;
 
 int main() {
 	Menu();
