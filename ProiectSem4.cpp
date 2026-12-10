@@ -22,10 +22,18 @@ public:
 	string getTara() const {
 		return this->tara;
 	}
+
+	void setNume(string nume) {
+		this->nume = nume;
+	}
+	
+	void setTara(string tara) {
+		this->tara = tara;
+	}
 };
 
 class Produs {
-private:
+protected:
 	const int id;
 	string denumire;
 	float pret;
@@ -50,7 +58,7 @@ public:
 	~Produs() {
 	}
 
-	//virtual float getProcentReducere() = 0;
+	virtual float getProcentReducere() = 0;
 };
 
 const float Produs::PRET_MINIM = 1;
@@ -58,18 +66,52 @@ const float Produs::PRET_MINIM = 1;
 class ProdusRedus : public Produs {
 private:
 	float procentReducere;
+	Producator producator;
 public:
-	ProdusRedus() :Produs(), procentReducere(10) {}
+	ProdusRedus() :Produs(), procentReducere(10), producator() {}
 	
-	ProdusRedus(int id, string denumire, float pret, float procentReducere) :Produs(id, denumire, pret), procentReducere(procentReducere) {}
+	ProdusRedus(int id, string denumire, float pret, float procentReducere, string numeProducator, string taraProducator) :Produs(id, denumire, pret), procentReducere(procentReducere), producator(numeProducator, taraProducator){}
 	
-	void afisare() {
+	void afisare() override{
 		this->Produs::afisare();
 		cout << endl << "Procent reducere: " << this->procentReducere;
+		cout << endl << "Nume producator: " << this->producator.getNume();
+		cout << endl << "Tara producator: " << this->producator.getTara();
 	}
 
 	float getProcentReducere() {
 		return this->procentReducere;
+	}
+
+	ProdusRedus& operator=(const ProdusRedus& other) {
+		if (this != &other) {
+			this->denumire = other.denumire;
+			this->pret = other.pret;
+			this->procentReducere = other.procentReducere;
+			this->producator.setNume(other.producator.getNume());
+			this->producator.setTara(other.producator.getTara());
+		}
+		return *this;
+	}
+
+	friend ofstream& operator<<(ofstream& fout, const ProdusRedus& pr) {
+		fout << pr.id << " " << pr.denumire << " " << pr.pret << " " << pr.procentReducere << " " << pr.producator.getNume() << " " << pr.producator.getTara() << endl;
+		return fout;
+	}
+
+	friend ifstream& operator>>(ifstream& fin, const ProdusRedus& pr){
+		int id;
+		string denumire;
+		float pret;
+		float procentReducere;
+		string numeProducator;
+		string taraProducator;
+
+		if (fin >> id >> denumire >> pret >> procentReducere >> numeProducator >> taraProducator) {
+			ProdusRedus copieProdusRedus(id, denumire, pret, procentReducere, numeProducator, taraProducator);
+			pr = copieProdusRedus;
+		}
+		return fin;
 	}
 };
 
@@ -103,28 +145,28 @@ public:
 };
 
 void main() {
-	try {
-		Produs frigider(1, "Frigider", 0);
-	}
-	catch (ExceptieCustom e) {
-		cout << endl << e.what();
-	}
-	
-	Produs frigider(1, "Frigider", 5000);
-	frigider.afisare();
+	//try {
+	//	Produs frigider(1, "Frigider", 0);
+	//}
+	//catch (ExceptieCustom e) {
+	//	cout << endl << e.what();
+	//}
+	//
+	//Produs frigider(1, "Frigider", 5000);
+	//frigider.afisare();
 
-	ProdusRedus laptop(2, "Laptop", 6000, 10);
-	laptop.afisare();
+	//ProdusRedus laptop(2, "Laptop", 6000, 10);
+	//laptop.afisare();
 
-	Produs* vectorProduse[3];
-	vectorProduse[0] = new ProdusRedus(1, "Paine", 2, 10);
-	vectorProduse[1] = new ProdusRedus(2, "Peste", 15, 8);
-	vectorProduse[2] = new ProdusRedus(3, "Portocale", 10, 12);
+	//Produs* vectorProduse[3];
+	//vectorProduse[0] = new ProdusRedus(1, "Paine", 2, 10);
+	//vectorProduse[1] = new ProdusRedus(2, "Peste", 15, 8);
+	//vectorProduse[2] = new ProdusRedus(3, "Portocale", 10, 12);
 
-	for (int i = 0; i < 3; i++) {
-		vectorProduse[i]->afisare();
-		delete vectorProduse[i];
-	}
-	MathInterface* operation = new MathOperation();
-	cout << endl << operation->adunare(1, 2);
+	//for (int i = 0; i < 3; i++) {
+	//	vectorProduse[i]->afisare();
+	//	delete vectorProduse[i];
+	//}
+	//MathInterface* operation = new MathOperation();
+	//cout << endl << operation->adunare(1, 2);
 }
