@@ -169,4 +169,26 @@ void main() {
 	//}
 	//MathInterface* operation = new MathOperation();
 	//cout << endl << operation->adunare(1, 2);
+	ProdusRedus p1(1, "Mar", 2, 50, "FrateleCuMere", "Romania");
+	ProdusRedus p2(2, "Pere", 3, 33, "SoraCuPere", "China");
+	ProdusRedus p3(3, "Banane", 200, 1, "CaineleCuBananele", "Argentina");
+
+	ofstream fout("produseproiect.txt");
+	if (!fout.is.open()){
+		throw ExceptieCustom("Nu a mers deschiderea fisierului pentru scriere!");
+	}
+	fout<<p1<<p2<<p3;
+	fout.close();
+
+	ifstream fin("produseproiect.txt");
+	if (!fin.is_open()) {
+		throw ExceptieCustom("Nu a mers deschiderea fisierului pentru citire!");
+	}
+
+	ProdusRedus produsCitit;
+	cout << endl << endl << "Citite din fisier: " << endl;
+	while (fin >> produsCitit) {
+		produsCitit.afisare();
+		cout << endl;
+	}
 }
