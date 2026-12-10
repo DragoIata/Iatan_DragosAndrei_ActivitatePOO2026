@@ -8,6 +8,22 @@ public:
 	ExceptieCustom(const char* mesaj) :exception(mesaj) {}
 };
 
+class Producator {
+private:
+	string nume;
+	string tara;
+public:
+	Producator(string nume = "N/A", string tara = "RO") :nume(nume), tara(tara) {};
+
+	string getNume() const {
+		return this->nume;
+	}
+	
+	string getTara() const {
+		return this->tara;
+	}
+};
+
 class Produs {
 private:
 	const int id;
