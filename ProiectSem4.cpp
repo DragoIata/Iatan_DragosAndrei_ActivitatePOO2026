@@ -1,6 +1,11 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>
+#include <set>
+#include <list>
+#include <stack>
+#include <map>
 
 using namespace std;
 
@@ -98,6 +103,27 @@ public:
 	friend ofstream& operator<<(ofstream& fout, const ProdusRedus& pr) {
 		fout << pr.id << " " << pr.denumire << " " << pr.pret << " " << pr.procentReducere << " " << pr.producator.getNume() << " " << pr.producator.getTara() << endl;
 		return fout;
+	}
+
+	void serializareBinara(ofstream& fout) {
+		//fout.write((char*)&this->id, sizeof(this->id));
+		fout.write(reinterpret_cast<const char*>(&this->id), sizeof(this->id)); //sizeof(int)
+
+		int lungimeDenumire = this->denumire.size();
+		fout.write(reinterpret_cast<const char*>(&lungimeDenumire), sizeof(lungimeDenumire));
+		fout.write(this->denumire.c_str(), sizeof(this->denumire[0]) * lungimeDenumire); //sizeof(char)
+
+		fout.write(reinterpret_cast<const char*>(&this->pret), sizeof(this->pret)); //sizeof(float)
+
+		fout.write(reinterpret_cast<const char*>(&this->procentReducere), sizeof(this->procentReducere)); //sizeof(float);
+
+		int lungimeNume = this->producator.getNume().size();
+		fout.write(reinterpret_cast<const char*>(&lungimeNume), sizeof(lungimeNume));
+		fout.write(this->producator.getNume().c_str(), sizeof(this->producator.getNume()[0]) * lungimeNume); //sizeof(char);
+
+		int lungimeTara = this->producator.getTara().size();
+		fout.write(reinterpret_cast<const char*>(&lungimeTara), sizeof(lungimeTara));
+		fout.write(this->producator.getTara().c_str(), sizeof(this->producator.getTara()[0]) * lungimeTara); //sizeof(char);
 	}
 
 	friend ifstream& operator>>(ifstream& fin, ProdusRedus& pr){
@@ -208,4 +234,6 @@ void main() {
 	MathInterface<double, int>* operationDoubleInt = new MathOperation<double, int>();
 	cout << endl << operationDoubleInt->adunare(1.55, 8);
 	delete operationDoubleInt;
+
+	return 0;
 }
