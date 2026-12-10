@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 
 using namespace std;
@@ -99,7 +100,7 @@ public:
 		return fout;
 	}
 
-	friend ifstream& operator>>(ifstream& fin, const ProdusRedus& pr){
+	friend ifstream& operator>>(ifstream& fin, ProdusRedus& pr){
 		int id;
 		string denumire;
 		float pret;
@@ -169,12 +170,13 @@ void main() {
 	//}
 	//MathInterface* operation = new MathOperation();
 	//cout << endl << operation->adunare(1, 2);
+
 	ProdusRedus p1(1, "Mar", 2, 50, "FrateleCuMere", "Romania");
 	ProdusRedus p2(2, "Pere", 3, 33, "SoraCuPere", "China");
 	ProdusRedus p3(3, "Banane", 200, 1, "CaineleCuBananele", "Argentina");
 
 	ofstream fout("produseproiect.txt");
-	if (!fout.is.open()){
+	if (!fout.is_open()){
 		throw ExceptieCustom("Nu a mers deschiderea fisierului pentru scriere!");
 	}
 	fout<<p1<<p2<<p3;
@@ -191,4 +193,5 @@ void main() {
 		produsCitit.afisare();
 		cout << endl;
 	}
+	fin.close();
 }
