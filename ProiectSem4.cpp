@@ -116,26 +116,28 @@ public:
 	}
 };
 
+template <typename T, typename Q>
 class MathInterface {
 public:
-	virtual int adunare(int a, int b) = 0;
-	virtual int scadere(int a, int b) = 0;
-	virtual int inmultire(int a, int b) = 0;
-	virtual int impartire(int a, int b) = 0;
+	virtual T adunare(T a, Q b) = 0;
+	virtual T scadere(T a, T b) = 0;
+	virtual T inmultire(T a, T b) = 0;
+	virtual T impartire(T a, T b) = 0;
 };
 
-class MathOperation : public MathInterface {
+template <typename T, typename Q>
+class MathOperation : public MathInterface<T, Q> {
 public:
-	int adunare(int a, int b) {
+	T adunare(T a, Q b) {
 		return a + b;
 	}
-	int scadere(int a, int b) {
+	T scadere(T a, T b) {
 		return a - b;
 	}
-	int inmultire(int a, int b) {
+	T inmultire(T a, T b) {
 		return a * b;
 	}
-	int impartire(int a, int b) {
+	T impartire(T a, T b) {
 		if (b != 0) {
 			return a / b;
 		}
@@ -194,4 +196,16 @@ void main() {
 		cout << endl;
 	}
 	fin.close();
+
+	MathInterface<int, int>* operationInt = new MathOperation<int, int>();
+	cout << endl << operationInt->adunare(1, 2);
+	delete operationInt;
+
+	MathInterface<double, double>* operationDouble = new MathOperation<double, double>();
+	cout << endl << operationDouble->inmultire(1.5, 2.5);
+	delete operationDouble;
+
+	MathInterface<double, int>* operationDoubleInt = new MathOperation<double, int>();
+	cout << endl << operationDoubleInt->adunare(1.55, 8);
+	delete operationDoubleInt;
 }
