@@ -265,6 +265,34 @@ void main() {
 	}
 	fin.close();
 
+	cout << endl << "==binar==" << endl;
+
+	ofstream foutBinar("produseproiect.bin", ios::binary);
+	if (!fout.is_open()) {
+		throw ExceptieCustom("Nu a mers deschiderea fisierului pentru scriere binara!");
+	}
+	p1.serializareBinara(foutBinar);
+	p2.serializareBinara(foutBinar);
+	p3.serializareBinara(foutBinar);
+	foutBinar.close();
+
+	ifstream finBinar("produseproiect.bin", ios::binary);
+	if (!finBinar.is_open()) {
+		throw ExceptieCustom("Nu a mers deschiderea fisierului pentru citire binara!");
+	}
+
+	ProdusRedus produsCititBinar;
+	cout << endl << endl << "Citite din fisierul binar: " << endl;
+	
+	while(finBinar.peek()!=EOF){
+		produsCititBinar.deserializareBinara(finBinar);
+		if (!finBinar) break;
+		produsCititBinar.afisare();
+		cout << endl;
+	}
+	finBinar.close();
+
+
 	MathInterface<int, int>* operationInt = new MathOperation<int, int>();
 	cout << endl << operationInt->adunare(1, 2);
 	delete operationInt;
