@@ -140,6 +140,48 @@ public:
 		}
 		return fin;
 	}
+
+	void deserializareBinara(ifstream& fin) {
+		int id;
+		int lungimeDenumire;
+		string denumire;
+		float pret;
+		float procentReducere;
+		int lungimeNume;
+		string numeProducator;
+		int lungimeTara;
+		string taraProducator;
+
+		fin.read(reinterpret_cast<char*>(&id), sizeof(id));
+
+		fin.read(reinterpret_cast<char*>(&lungimeDenumire), sizeof(lungimeDenumire));
+		denumire.resize(lungimeDenumire);
+		//fin.read(reinterpret_cast<char*>(&denumire[0]), sizeof(char) * lungimeDenumire);
+		fin.read(denumire.data(), sizeof(denumire[0]) * lungimeDenumire);
+
+		fin.read(reinterpret_cast<char*>(&pret), sizeof(pret));
+		
+		fin.read(reinterpret_cast<char*>(&procentReducere), sizeof(procentReducere));
+
+		fin.read(reinterpret_cast<char*>(&lungimeNume), sizeof(lungimeNume));
+		numeProducator.resize(lungimeNume);
+		//fin.read(reinterpret_cast<char*>(&numeProducator[0]), sizeof(char) * lungimeNume);
+		fin.read(numeProducator.data(), sizeof(numeProducator[0]) * lungimeNume);
+
+		fin.read(reinterpret_cast<char*>(&lungimeTara), sizeof(lungimeTara));
+		taraProducator.resize(lungimeTara);
+		//fin.read(reinterpret_cast<char*>(&taraProducator[0]), sizeof(char) * lungimeTara);
+		fin.read(taraProducator.data(), sizeof(taraProducator[0]) * lungimeTara);
+
+		if (fin) {
+			ProdusRedus copieProdusRedus(id, denumire, pret, procentReducere, numeProducator, taraProducator);
+			*this = copieProdusRedus;
+		}
+	}
+
+	bool operator<(const ProdusRedus& p) const {
+		return this->pret < p.pret;
+	}
 };
 
 template <typename T, typename Q>
