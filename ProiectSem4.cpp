@@ -215,7 +215,7 @@ public:
 	}
 };
 
-void main() {
+int main() {
 	//try {
 	//	Produs frigider(1, "Frigider", 0);
 	//}
@@ -268,7 +268,7 @@ void main() {
 	cout << endl << "==binar==" << endl;
 
 	ofstream foutBinar("produseproiect.bin", ios::binary);
-	if (!fout.is_open()) {
+	if (!foutBinar.is_open()) {
 		throw ExceptieCustom("Nu a mers deschiderea fisierului pentru scriere binara!");
 	}
 	p1.serializareBinara(foutBinar);
@@ -292,7 +292,6 @@ void main() {
 	}
 	finBinar.close();
 
-
 	MathInterface<int, int>* operationInt = new MathOperation<int, int>();
 	cout << endl << operationInt->adunare(1, 2);
 	delete operationInt;
@@ -304,6 +303,74 @@ void main() {
 	MathInterface<double, int>* operationDoubleInt = new MathOperation<double, int>();
 	cout << endl << operationDoubleInt->adunare(1.55, 8);
 	delete operationDoubleInt;
+
+	cout << endl << "==vector==" << endl;
+	vector<int> v;
+	v.push_back(10);
+	v.push_back(20);
+	v.push_back(30);
+	for (unsigned int i = 0;i < v.size(); i++) {
+		//cout<<v[i]<<" ";
+		cout << v.at(i) << " ";
+	}
+	cout << endl;
+	v.pop_back();
+
+	for (vector<int>::iterator it = v.begin(); it != v.end(); it++) {
+		cout << *it << " ";
+	}
+	cout << endl;
+
+	cout << endl << "==list==" << endl;
+	list<double> l;
+	l.push_back(10.25);
+	l.push_back(20.5);
+	l.push_back(30.75);
+
+	for (list<double>::iterator it = l.begin(); it != l.end(); it++) {
+		cout << *it << " ";
+	}
+	cout << endl;
+
+	cout << endl << "==set==" << endl;
+	set<int> s;
+	s.insert(30);
+	s.insert(20);
+	s.insert(10);
+
+	for (set<int>::iterator it = s.begin(); it != s.end(); it++) {
+		cout << *it << " ";
+	}
+	cout << endl;
+
+	set<ProdusRedus> s2;
+	s2.insert(p2);
+	s2.insert(p1);
+	s2.insert(p3);
+	for (ProdusRedus p : s2) {
+		p.afisare();
+	}
+	cout << endl;
+
+	cout << endl << "==map==" << endl;
+
+	map<int, string> m;
+	m.insert(make_pair(504, "Arthur"));
+	m.insert(pair<int, string>(310, "Lancelot"));
+	m.insert({ 101, "Galahad" });
+
+	cout << endl << m[504] << " " << m[310] << " " << m[101] << endl;
+
+	cout << endl << "==stack==" << endl;
+	stack<int> st;
+	st.push(10);
+	st.push(20);
+	st.push(30);
+
+	while (!st.empty()) {
+		cout << st.top() << endl;
+		st.pop();
+	}
 
 	return 0;
 }
