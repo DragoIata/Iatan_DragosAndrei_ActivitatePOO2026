@@ -185,6 +185,18 @@ public:
 		this->def = 1*grad_dificultate;
 		this->level = nrNivel;
 	}
+
+	void afisGoblin() {
+		cout << endl<< R"( 
+		 ================
+		<==0==========0==>
+		 ================ 
+		/====*======*====\
+		 =====**==**=====
+		 ======****======
+		     |      |    
+		)";
+	}
 };
 
 class Capcaun : public inamic {
