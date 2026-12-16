@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Exceptie : public exception {
@@ -142,14 +143,13 @@ public:
 	~Nivel() {};
 };
 
-class inamic : public Nivel {
+class inamic{
 protected:
 	string nume;
 	float viata;
 	int atk;
 	int def;
 	int level;
-	int grad_dificultate;
 	
 public:
 	inamic() :Nivel(nrNivel, grad_dificultate) {
@@ -158,27 +158,18 @@ public:
 		this->atk = 0;
 		this->def = 0;
 		this->level = 0;
-		if (nrNivel >= 1 && nrNivel <= 5) {
-			grad_dificultate = 1;
-		}
-		else if (nrNivel >= 6 && nrNivel <= 10) {
-			grad_dificultate = 2;
-		}
-		else if (nrNivel >= 11 && nrNivel <= 15) {
-			grad_dificultate = 3;
-		}
-		else if (nrNivel >= 16 && nrNivel <= 20) {
-			grad_dificultate = 4;
-		}
-		else if (nrNivel >= 21 && nrNivel <= 25) {
-			grad_dificultate = 5;
-		}
 	}
+
+	virtual void afisare() const {
+		cout << endl << this->nume << ": LVL " << this->level<<"| HP "<<this->viata<<"| ATK: " << this->atk<< "| DEF: " << this->def;
+	}
+
+	virtual ~inamic() {}
 };
 
 class Goblin : public inamic {
 public:
-	Goblin() {
+	Goblin(int nrNivel, int grad_dificultate) {
 		this->nume = "Goblin";
 		this->viata = 10*grad_dificultate;
 		this->atk = 1*grad_dificultate;
@@ -186,8 +177,8 @@ public:
 		this->level = nrNivel;
 	}
 
-	void afisGoblin() {
-		cout << endl<< R"( 
+	void afisare() const override{
+		cout << endl << R"( 
 		 ================
 		<==0==========0==>
 		 ================ 
@@ -196,12 +187,13 @@ public:
 		 ======****======
 		     |      |    
 		)";
+		inamic::afisare();
 	}
 };
 
 class Capcaun : public inamic {
 public:
-	Capcaun() {
+	Capcaun(int nrNivel, int grad_dificultate) {
 		this->nume = "Capcaun";
 		this->viata = 20*grad_dificultate;
 		this->atk = 2*grad_dificultate;
