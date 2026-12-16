@@ -22,6 +22,8 @@ class jucator {
 	string armura;
 	Rol rol;
 	Talent talent;
+	int atk;
+	int def;
 public:
 	static int nrSaves;
 
@@ -35,7 +37,7 @@ public:
 		this->talent = Agil;
 	}
 	
-	jucator(string nume, Rol rol, Talent talent, float viata = 20, int nivel = 1, string arma = "N/A", string armura = "N/A") :id(++nrSaves) {
+	jucator(string nume, Rol rol, Talent talent, float viata = 20, int nivel = 1, string arma = "N/A", string armura = "N/A", int atk = 1, int def = 1) :id(++nrSaves) {
 		this->nume = nume;
 		this->viata = viata;
 		this->nivel = nivel;
@@ -43,6 +45,8 @@ public:
 		this->armura = armura;
 		this->rol = rol;
 		this->talent = talent;
+		this->atk = atk;
+		this->def = def;
 	}
 
 	const void afisare() {
@@ -54,6 +58,8 @@ public:
 		cout << endl << "Armura: " << armura;
 		cout << endl << "Rol: " << rol;
 		cout << endl << "Talent: " << talent;
+		cout << endl << "Atac: " << atk;
+		cout << endl << "Defensiva: " << def;
 	}
 };
 
@@ -87,27 +93,13 @@ const char* afisTalent(Talent t) {
 	return 0;
 }
 
-class inamic {
-	string nume;
-	float viata;
-	float atac;
-	int level;
-public:
-
-};
-
-class Goblin : public inamic {
-};
-
-class Capcaun : public inamic {
-};
-
-class Nivel{
+class Nivel {
+protected:
 	int nrNivel, dificultate;
 	Zona zona;
 
 public:
-	Nivel(int nrNivel, int dificultate){
+	Nivel(int nrNivel, int dificultate) {
 		this->nrNivel = nrNivel;
 		this->dificultate = dificultate;
 		if (nrNivel >= 1 && nrNivel <= 5) {
@@ -126,25 +118,84 @@ public:
 			this->zona = Castel;
 		}
 	}
-	
+
 	void PrezNivel() {
-		cout << endl << "[Nivelul " << this->nrNivel<<"]";
+		cout << endl << "[Nivelul " << this->nrNivel << "]";
 		cout << endl << "[Zona:  " << afisZona(this->zona) << "]";
 		if (zona == 1) {
 			cout << endl << "[Auzi cum vantul trece prin frunzele copacilor pe masura ce batalia se intensifica.]";
 		}
 		else if (zona == 2) {
 			cout << endl << "[De la simturile ascutite de adrenalina, simti cum soarele iti arde pielea.]";
-		}else if (zona == 3) {
+		}
+		else if (zona == 3) {
 			cout << endl << "[Sangele din vene care a inceput sa fluxeze mai repede iti aduce adapost in potriva frigului.]";
-		}else if (zona == 4) {
+		}
+		else if (zona == 4) {
 			cout << endl << "[Caldura nu te mai afecteaza la fel de mult cand de gandesti cat de aproape esti de final.]";
-		}else if (zona == 5) {
+		}
+		else if (zona == 5) {
 			cout << endl << "[Esti doar la un pas departe de a salva lumea!]";
 		}
 	}
 
 	~Nivel() {};
+};
+
+class inamic : public Nivel {
+protected:
+	string nume;
+	float viata;
+	int atk;
+	int def;
+	int level;
+	int grad_dificultate;
+	
+public:
+	inamic() :Nivel(nrNivel, grad_dificultate) {
+		this->nume = "N/A";
+		this->viata = 0;
+		this->atk = 0;
+		this->def = 0;
+		this->level = 0;
+		if (nrNivel >= 1 && nrNivel <= 5) {
+			grad_dificultate = 1;
+		}
+		else if (nrNivel >= 6 && nrNivel <= 10) {
+			grad_dificultate = 2;
+		}
+		else if (nrNivel >= 11 && nrNivel <= 15) {
+			grad_dificultate = 3;
+		}
+		else if (nrNivel >= 16 && nrNivel <= 20) {
+			grad_dificultate = 4;
+		}
+		else if (nrNivel >= 21 && nrNivel <= 25) {
+			grad_dificultate = 5;
+		}
+	}
+};
+
+class Goblin : public inamic {
+public:
+	Goblin() {
+		this->nume = "Goblin";
+		this->viata = 10*grad_dificultate;
+		this->atk = 1*grad_dificultate;
+		this->def = 1*grad_dificultate;
+		this->level = nrNivel;
+	}
+};
+
+class Capcaun : public inamic {
+public:
+	Capcaun() {
+		this->nume = "Capcaun";
+		this->viata = 20*grad_dificultate;
+		this->atk = 2*grad_dificultate;
+		this->def = 2*grad_dificultate;
+		this->level = nrNivel*1.2;
+	}
 };
 
 void OptiuniLupta() {
