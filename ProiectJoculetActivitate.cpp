@@ -35,18 +35,17 @@ public:
 		this->talent = Agil;
 	}
 	
-	jucator(int id, string nume, float viata, int nivel, string arma, string armura, Rol rol, Talent talent) :id(id) {
-		nrSaves++;
+	jucator(string nume, Rol rol, Talent talent, float viata = 20, int nivel = 1, string arma = "N/A", string armura = "N/A") :id(++nrSaves) {
 		this->nume = nume;
-		this->viata = 20;
-		this->nivel = 1;
-		this->arma = "N/A";
-		this->armura = "N/A";
+		this->viata = viata;
+		this->nivel = nivel;
+		this->arma = arma;
+		this->armura = armura;
 		this->rol = rol;
 		this->talent = talent;
 	}
 
-	void afisare() {
+	const void afisare() {
 		cout << endl << "Id: " << id;
 		cout << endl << "Nume: " << nume;
 		cout << endl << "Viata: " << viata;
@@ -66,6 +65,7 @@ const char* afisZona(Zona z) {
 	case Vulcan: return "Vulcan";
 	case Castel: return "Castel";
 	}
+	return 0;
 }
 
 const char* afisRol(Rol r) {
@@ -74,6 +74,7 @@ const char* afisRol(Rol r) {
 	case Vrajitor: return "Vrajitor";
 	case Arcas: return "Arcas";
 	}
+	return 0;
 }
 
 const char* afisTalent(Talent t) {
@@ -83,15 +84,25 @@ const char* afisTalent(Talent t) {
 	case Oportunist: return "Oportunist";
 	case Academic: return "Academic";
 	}
+	return 0;
 }
 
 class inamic {
 	string nume;
 	float viata;
 	float atac;
+	int level;
+public:
+
 };
 
-class Nivel : public inamic {
+class Goblin : public inamic {
+};
+
+class Capcaun : public inamic {
+};
+
+class Nivel{
 	int nrNivel, dificultate;
 	Zona zona;
 
@@ -99,11 +110,26 @@ public:
 	Nivel(int nrNivel, int dificultate){
 		this->nrNivel = nrNivel;
 		this->dificultate = dificultate;
+		if (nrNivel >= 1 && nrNivel <= 5) {
+			this->zona = Padure;
+		}
+		else if (nrNivel >= 6 && nrNivel <= 10) {
+			this->zona = Desert;
+		}
+		else if (nrNivel >= 11 && nrNivel <= 15) {
+			this->zona = Tundra;
+		}
+		else if (nrNivel >= 16 && nrNivel <= 20) {
+			this->zona = Vulcan;
+		}
+		else if (nrNivel >= 21 && nrNivel <= 25) {
+			this->zona = Castel;
+		}
 	}
-
+	
 	void PrezNivel() {
 		cout << endl << "[Nivelul " << this->nrNivel<<"]";
-		cout << endl << "[Zona:  " << this->zona << "]";
+		cout << endl << "[Zona:  " << afisZona(this->zona) << "]";
 		if (zona == 1) {
 			cout << endl << "[Auzi cum vantul trece prin frunzele copacilor pe masura ce batalia se intensifica.]";
 		}
@@ -116,8 +142,6 @@ public:
 		}else if (zona == 5) {
 			cout << endl << "[Esti doar la un pas departe de a salva lumea!]";
 		}
-
-		//cout inamici
 	}
 
 	~Nivel() {};
@@ -156,55 +180,66 @@ void StartJoc() {
 }
 void CrearePersonaj() {
 	string nume;
-	int alegere, ident=1;
+	int alegere;
 	cout << "Introdu numele: ";
 	getline(cin, nume);
-	cout << endl << "Alege rolul: ";
-	cout << endl << "[1]Razboinic: foloseste sabii si scuturi";
-	cout << endl << "[2]Vrajitor: foloseste magie si mana";
-	cout << endl << "[3]Arcas: foloseste arcuri si sageti";
-	cout << endl << "Introduce alegerea: ";
-	cin >> alegere;
 	Rol rolul;
-	switch (alegere) {
-	case 1:
-		rolul = Razboinic;
-		break;
-	case 2:
-		rolul = Vrajitor;
-		break;
-	case 3:
-		rolul = Arcas;
-		break;
-	default:
-		cout << "Alegere invalida";
-		break;
-	}
-	cout << endl << "Alege talentul: ";
-	cout << endl << "[1]Agil: sansa de 15% s-a evadezi un atac";
-	cout << endl << "[2]Indemanat: sansa de 20% s-a primesti bani in plus";
-	cout << endl << "[3]Oportunist: sansa de 10% s-a lovesti un atac critic";
-	cout << endl << "[4]Academic: sansa de 40% s-a primesti un mana inapoi in plus la inceput fiecarei runde";
-	cout << endl << "Introduce alegerea: ";
-	cin >> alegere;
+	bool valid;
+	do {
+		valid = true;
+		cout << endl << "Alege rolul: ";
+		cout << endl << "[1]Razboinic: foloseste sabii si scuturi";
+		cout << endl << "[2]Vrajitor: foloseste magie si mana";
+		cout << endl << "[3]Arcas: foloseste arcuri si sageti";
+		cout << endl << "Introduce alegerea: ";
+		cin >> alegere;
+		switch (alegere) {
+		case 1:
+			rolul = Razboinic;
+			break;
+		case 2:
+			rolul = Vrajitor;
+			break;
+		case 3:
+			rolul = Arcas;
+			break;
+		default:
+			cout << "Alegere invalida";
+			valid = false;
+			break;
+		}
+	} while (!valid);
+	
 	Talent talentul;
-	switch (alegere) {
-	case 1:
-		talentul = Agil;
-		break;
-	case 2:
-		talentul = Indemanat;
-		break;
-	case 3:
-		talentul = Oportunist;
-		break;
-	case 4:
-		talentul = Academic;
-		break;
-	default:
-		cout << "Alegere invalida";
-		break;
-	}
+	do {
+		valid = true;
+		cout << endl << "Alege talentul: ";
+		cout << endl << "[1]Agil: sansa de 15% s-a evadezi un atac";
+		cout << endl << "[2]Indemanat: sansa de 20% s-a primesti bani in plus";
+		cout << endl << "[3]Oportunist: sansa de 10% s-a lovesti un atac critic";
+		cout << endl << "[4]Academic: sansa de 40% s-a primesti un mana inapoi in plus la inceput fiecarei runde";
+		cout << endl << "Introduce alegerea: ";
+		cin >> alegere;
+		switch (alegere) {
+		case 1:
+			talentul = Agil;
+			break;
+		case 2:
+			talentul = Indemanat;
+			break;
+		case 3:
+			talentul = Oportunist;
+			break;
+		case 4:
+			talentul = Academic;
+			break;
+		default:
+			cout << "Alegere invalida";
+			valid = false;
+			break;
+		}
+	} while (!valid);
+
 	cout << endl << "Confirma alegerile: ";
 	cout << endl << "Nume: " << nume;
 	cout << endl << "Rol: " << afisRol(rolul);
@@ -216,8 +251,7 @@ void CrearePersonaj() {
 	switch (alegere) {
 	case 1: {
 		cout << endl << "Alegerea a fost confirmata!";
-		ident++;
-		jucator Erou(ident, nume, 20, 1, "N/A", "N/A", rolul, talentul);
+		jucator Erou(nume, rolul, talentul);
 		StartJoc();
 		break;
 	}
@@ -241,13 +275,14 @@ void Menu() {
 	switch (alegere) {
 	case 1: {
 		CrearePersonaj();
+		break;
 	}
 	case 2:
-
+		break;
 	case 3:
-
+		break;
 	case 9:
-
+		break;
 	case 0:
 		cout << "hai pa";
 		break;
