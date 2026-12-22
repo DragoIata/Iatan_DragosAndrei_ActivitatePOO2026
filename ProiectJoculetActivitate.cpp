@@ -202,6 +202,78 @@ public:
 	}
 };
 
+class Liliac : public inamic {
+public:
+	Liliac(int nrNivel, int grad_dificultate) {
+		this->nume = "Liliac";
+		this->viata = 7.5 * grad_dificultate;
+		this->atk = 3 * grad_dificultate;
+		this->def = 1 * grad_dificultate;
+		this->level = nrNivel * 1.15;
+	}
+};
+
+class ScheleteMag : public inamic {
+public:
+	ScheleteMag(int nrNivel, int grad_dificultate) {
+		this->nume = "Schelete Mag";
+		this->viata = 12.5 * grad_dificultate;
+		this->atk = 2 * grad_dificultate;
+		this->def = 1 * grad_dificultate;
+		this->level = nrNivel * 1.3;
+	}
+};
+
+class ScheleteUrias : public inamic {
+public:
+	ScheleteUrias(int nrNivel, int grad_dificultate) {
+		this->nume = "Schelete Urias";
+		this->viata = 30 * grad_dificultate;
+		this->atk = 7 * grad_dificultate;
+		this->def = 5 * grad_dificultate;
+		this->level = nrNivel * 2;
+	}
+};
+
+class Hydra : public inamic {
+public:
+	Hydra() {
+		this->nume = "Hydra";
+		this->viata = 300;
+		this->atk = 25;
+		this->def = 25;
+		this->level = 100;
+	}
+};
+
+const int inamici[25][6] = {
+	{ 1,0,0,0,0,0 }, //1 - goblin
+	{ 2,0,0,0,0,0 }, //2 - 2 goblini
+	{ 0,1,0,0,0,0 }, //3 - capcaun
+	{ 1,1,0,0,0,0 }, //4 - goblin, capcaun
+	{ 0,2,0,0,0,0 }, //5 - 2 capcauni
+	{ 3,0,0,0,0,0 }, //6 - 3 goblini
+	{ 2,1,0,0,0,0 }, //7 - 2 goblini, capcaun
+	{ 1,2,0,0,0,0 }, //8 - goblin, 2 capcauni
+	{ 0,0,2,0,0,0 }, //9 - 2 lilieci
+	{ 1,1,1,0,0,0 }, //10 - goblin, capcaun, liliac
+	{ 0,2,1,0,0,0 }, //11 - 2 capcauni, liliac
+	{ 1,0,0,1,0,0 }, //12 - goblin, schelete mag
+	{ 0,1,1,1,0,0 }, //13 - capcaun, liliac, schelete mag
+	{ 0,0,2,1,0,0 }, //14 - 2 lilieci, schelete mag
+	{ 0,1,0,2,0,0 }, //15 - capcaun, 2 scheleti magi
+	{ 0,0,0,0,1,0 }, //16 - schelete urias
+	{ 2,0,0,0,1,0 }, //17 - 2 goblini, schelete urias
+	{ 0,2,0,1,0,0 }, //18 - 2 capcauni, schelete mag
+	{ 0,0,0,0,2,0 }, //19 - 2 scheleti uriasi
+	{ 0,0,1,1,1,0 }, //20 - liliac, schelete mag, schelete urias
+	{ 0,1,0,1,1,0 }, //21 - capcaun, schelete mag, schelete urias
+	{ 0,0,0,1,2,0 }, //22 - schelete mag, schelete urias
+	{ 0,0,3,0,0,0 }, //23 - 3 lilieci
+	{ 0,0,0,0,3,0 }, //24 - 3 scheleti uriasi
+	{ 0,0,0,0,0,1 } //25 - hydra
+};
+
 void OptiuniLupta() {
 	int alegere;
 	cout << endl << "[Ce alegi sa faci?]";
