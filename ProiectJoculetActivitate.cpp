@@ -152,7 +152,7 @@ protected:
 	int level;
 	
 public:
-	inamic() :Nivel(nrNivel, grad_dificultate) {
+	inamic(int nrNivel, int grad_dificultate) {
 		this->nume = "N/A";
 		this->viata = 0;
 		this->atk = 0;
@@ -271,7 +271,7 @@ const int inamici[25][6] = {
 	{ 0,0,0,1,2,0 }, //22 - schelete mag, schelete urias
 	{ 0,0,3,0,0,0 }, //23 - 3 lilieci
 	{ 0,0,0,0,3,0 }, //24 - 3 scheleti uriasi
-	{ 0,0,0,0,0,1 } //25 - hydra
+	{ 0,0,0,0,0,1 }  //25 - hydra
 };
 
 void OptiuniLupta() {
