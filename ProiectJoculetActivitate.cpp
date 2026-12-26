@@ -152,12 +152,12 @@ protected:
 	int level;
 	
 public:
-	inamic(int nrNivel, int grad_dificultate) {
-		this->nume = "N/A";
-		this->viata = 0;
-		this->atk = 0;
-		this->def = 0;
-		this->level = 0;
+	inamic(string nume, float viata, int atk, int def, int level) {
+		this->nume = nume;
+		this->viata = viata;
+		this->atk = atk;
+		this->def = def;
+		this->level = level;
 	}
 
 	virtual void afisare() const {
@@ -169,12 +169,8 @@ public:
 
 class Goblin : public inamic {
 public:
-	Goblin(int nrNivel, int grad_dificultate) {
-		this->nume = "Goblin";
-		this->viata = 10*grad_dificultate;
-		this->atk = 1*grad_dificultate;
-		this->def = 1*grad_dificultate;
-		this->level = nrNivel;
+	Goblin(int nrNivel, int grad)
+		: inamic("Goblin", 10.0f * grad, 1 * grad, 1 * grad, nrNivel) {
 	}
 
 	void afisare() const override{
@@ -193,57 +189,35 @@ public:
 
 class Capcaun : public inamic {
 public:
-	Capcaun(int nrNivel, int grad_dificultate) {
-		this->nume = "Capcaun";
-		this->viata = 20*grad_dificultate;
-		this->atk = 2*grad_dificultate;
-		this->def = 2*grad_dificultate;
-		this->level = nrNivel*1.2;
+	Capcaun(int nrNivel, int grad)
+		: inamic("Capcaun", 20.0f * grad, 2 * grad, 2 * grad, (int)(nrNivel * 1.2)) {
 	}
 };
 
 class Liliac : public inamic {
 public:
-	Liliac(int nrNivel, int grad_dificultate) {
-		this->nume = "Liliac";
-		this->viata = 7.5 * grad_dificultate;
-		this->atk = 3 * grad_dificultate;
-		this->def = 1 * grad_dificultate;
-		this->level = nrNivel * 1.15;
+	Liliac(int nrNivel, int grad)
+		: inamic("Liliac", 7.5f * grad, 3 * grad, 1 * grad, (int)(nrNivel * 1.15)) {
 	}
 };
 
 class ScheleteMag : public inamic {
 public:
-	ScheleteMag(int nrNivel, int grad_dificultate) {
-		this->nume = "Schelete Mag";
-		this->viata = 12.5 * grad_dificultate;
-		this->atk = 2 * grad_dificultate;
-		this->def = 1 * grad_dificultate;
-		this->level = nrNivel * 1.3;
+	ScheleteMag(int nrNivel, int grad)
+		: inamic("Schelete Mag", 12.5f * grad, 2 * grad, 1 * grad, (int)(nrNivel * 1.3)) {
 	}
 };
 
 class ScheleteUrias : public inamic {
 public:
-	ScheleteUrias(int nrNivel, int grad_dificultate) {
-		this->nume = "Schelete Urias";
-		this->viata = 30 * grad_dificultate;
-		this->atk = 7 * grad_dificultate;
-		this->def = 5 * grad_dificultate;
-		this->level = nrNivel * 2;
+	ScheleteUrias(int nrNivel, int grad)
+		: inamic("Schelete Urias", 30.0f * grad, 7 * grad, 5 * grad, nrNivel * 2) {
 	}
 };
 
 class Hydra : public inamic {
 public:
-	Hydra() {
-		this->nume = "Hydra";
-		this->viata = 300;
-		this->atk = 25;
-		this->def = 25;
-		this->level = 100;
-	}
+	Hydra() : inamic("Hydra", 300, 25, 25, 100) {}
 };
 
 const int inamici[25][6] = {
