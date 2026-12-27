@@ -21,11 +21,14 @@
     <ClCompile Include="ProiectCartezianActivitate.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ProiectJoculetActivitate.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\ProiectSem4.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\ProiectJoculetActivitate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="produseproiect.txt" />
   </ItemGroup>
 </Project>

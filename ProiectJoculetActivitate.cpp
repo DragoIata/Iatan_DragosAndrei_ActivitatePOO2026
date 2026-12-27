@@ -254,7 +254,7 @@ public:
 		[Hydra-ul a fost slabit dupa pierderea unui cap!]
 		[Nu il lasa sa il primeasca inapoi!]
 		)";
-		}else if (viata < 100) {
+		}else if (viata <= 100) {
 			inamic::afisare();
 			cout << endl << R"( 
 		|\   WWWW   /|
@@ -496,8 +496,6 @@ void Menu() {
 	cout << "--Aventura Orientata pe Obiect!--";
 	cout << endl << "[1] Incepe jocul";
 	cout << endl << "[2] Continua jocul";
-	cout << endl << "[3] Vizualizare Saves";
-	cout << endl << "[9] Sterge Saves";
 	cout << endl << "[0] Iesire";
 	cout << endl << "Introduce alegerea: ";
 
@@ -509,10 +507,6 @@ void Menu() {
 		break;
 	}
 	case 2:
-		break;
-	case 3:
-		break;
-	case 9:
 		break;
 	case 0:
 		cout << "hai pa";
