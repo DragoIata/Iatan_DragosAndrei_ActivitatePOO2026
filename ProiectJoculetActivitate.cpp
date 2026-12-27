@@ -36,6 +36,8 @@ public:
 		this->armura = "N/A";
 		this->rol = Razboinic;
 		this->talent = Agil;
+		this->atk = 1;
+		this->def = 1;
 	}
 	
 	jucator(string nume, Rol rol, Talent talent, float viata = 20, int nivel = 1, string arma = "N/A", string armura = "N/A", int atk = 1, int def = 1) :id(++nrSaves) {
@@ -50,7 +52,7 @@ public:
 		this->def = def;
 	}
 
-	const void afisare() {
+	void afisare() const{
 		cout << endl << "Id: " << id;
 		cout << endl << "Nume: " << nume;
 		cout << endl << "Viata: " << viata;
@@ -94,55 +96,6 @@ const char* afisTalent(Talent t) {
 	return 0;
 }
 
-class Nivel {
-protected:
-	int nrNivel, dificultate;
-	Zona zona;
-
-public:
-	Nivel(int nrNivel, int dificultate) {
-		this->nrNivel = nrNivel;
-		this->dificultate = dificultate;
-		if (nrNivel >= 1 && nrNivel <= 5) {
-			this->zona = Padure;
-		}
-		else if (nrNivel >= 6 && nrNivel <= 10) {
-			this->zona = Desert;
-		}
-		else if (nrNivel >= 11 && nrNivel <= 15) {
-			this->zona = Tundra;
-		}
-		else if (nrNivel >= 16 && nrNivel <= 20) {
-			this->zona = Vulcan;
-		}
-		else if (nrNivel >= 21 && nrNivel <= 25) {
-			this->zona = Castel;
-		}
-	}
-
-	void PrezNivel() {
-		cout << endl << "[Nivelul " << this->nrNivel << "]";
-		cout << endl << "[Zona:  " << afisZona(this->zona) << "]";
-		if (zona == 1) {
-			cout << endl << "[Auzi cum vantul trece prin frunzele copacilor pe masura ce batalia se intensifica.]";
-		}
-		else if (zona == 2) {
-			cout << endl << "[De la simturile ascutite de adrenalina, simti cum soarele iti arde pielea.]";
-		}
-		else if (zona == 3) {
-			cout << endl << "[Sangele din vene care a inceput sa fluxeze mai repede iti aduce adapost in potriva frigului.]";
-		}
-		else if (zona == 4) {
-			cout << endl << "[Caldura nu te mai afecteaza la fel de mult cand de gandesti cat de aproape esti de final.]";
-		}
-		else if (zona == 5) {
-			cout << endl << "[Esti doar la un pas departe de a salva lumea!]";
-		}
-	}
-
-	~Nivel() {};
-};
-
 class inamic{
 protected:
 	string nume;
@@ -174,16 +127,16 @@ public:
 	}
 
 	void afisare() const override{
-		cout << endl << R"( 
-		 ================
-		<==0==========0==>
-		 ================ 
-		/====*======*====\
-		 =====**==**=====
-		 ======****======
-		     |      |    
-		)";
 		inamic::afisare();
+		cout << endl << R"( 
+         ================
+        <==0==========0==>
+         ================ 
+        /====*======*====\
+         =====**==**=====
+         ======****======
+             |      |    
+		)";
 	}
 };
 
@@ -192,12 +145,36 @@ public:
 	Capcaun(int nrNivel, int grad)
 		: inamic("Capcaun", 20.0f * grad, 2 * grad, 2 * grad, (int)(nrNivel * 1.2)) {
 	}
+
+	void afisare() const override {
+		inamic::afisare();
+		cout << endl << R"( 
+         ==\==========/==
+        <==0==========0==>
+         ================ 
+       ||======****======||
+        V====**V==V**====V
+         ====*======*====
+             m      m    
+		)";
+	}
 };
 
 class Liliac : public inamic {
 public:
 	Liliac(int nrNivel, int grad)
 		: inamic("Liliac", 7.5f * grad, 3 * grad, 1 * grad, (int)(nrNivel * 1.15)) {
+	}
+
+	void afisare() const override {
+		inamic::afisare();
+		cout << endl << R"( 
+              ====
+         |\ ==0==0== /|
+         | \===VV===/ |
+         |__\======/__|
+              |  |
+		)";
 	}
 };
 
@@ -206,6 +183,20 @@ public:
 	ScheleteMag(int nrNivel, int grad)
 		: inamic("Schelete Mag", 12.5f * grad, 2 * grad, 1 * grad, (int)(nrNivel * 1.3)) {
 	}
+
+	void afisare() const override {
+		inamic::afisare();
+		cout << endl << R"( 
+             __----*			
+            /	 /
+        -------------
+         ===O===O===
+         =====A===== *
+        /=W=W=W=W=W=/|
+         ==M=M=M=M==
+            |   |
+		)";
+	}
 };
 
 class ScheleteUrias : public inamic {
@@ -213,14 +204,75 @@ public:
 	ScheleteUrias(int nrNivel, int grad)
 		: inamic("Schelete Urias", 30.0f * grad, 7 * grad, 5 * grad, nrNivel * 2) {
 	}
+	void afisare() const override {
+		inamic::afisare();
+		cout << endl << R"(
+              =======
+           =============         /\
+         =====X=====X=====      / /
+         =================     / /
+         \=====o===o=====/    / /
+          \=============/    / /
+           |WWWWWWWWWWW|    / /
+            \MMMMMMMMM/   =====
+             ---------    //
+           /===========\ //
+		)";
+	}
 };
 
 class Hydra : public inamic {
 public:
 	Hydra() : inamic("Hydra", 300, 25, 25, 100) {}
+	void afisare() const override {
+		if (viata > 200) {
+			inamic::afisare();
+			cout << endl << R"( 
+		|\    |    /|    |\   WWWW   /|    |\    |    /|
+		|===\===/===|    |============|    |===/===\===| zzzZZ
+		|===O===O===|    |===0====0===|    |===-===-===|
+		|===========|    |=*========*=|    |===========|
+		|===VVVVV===|    |===x====x===|    |===/////===|
+		|====^^^====|	 |====xxxx====|    |======||===|
+		 \==========\     |==========|     /=======U==/
+		  \==========\    |==========|    /==========/
+		[Hydra-ul are trei capete.]
+		[Unul sa fie un ucigas, unul sa fie monarh, unul sa fie dement]
+		)";
+		}
+		else if (viata <= 200 && viata > 100) {
+			inamic::afisare();
+			cout << endl << R"( 
+		|\   WWWW   /|    |\    |    /|
+		|============|    |===/===\===| zzzZZ
+		|===0====0===|    |===-===-===|
+		|=*========*=|    |===========|
+		|===x====x===|    |===/////===|
+		|====xxxx====|    |======||===|
+		 |==========|     /=======U==/
+         |==========|    /==========/
+		[Hydra-ul a fost slabit dupa pierderea unui cap!]
+		[Nu il lasa sa il primeasca inapoi!]
+		)";
+		}else if (viata < 100) {
+			inamic::afisare();
+			cout << endl << R"( 
+		|\   WWWW   /|
+		|============|
+		|===0====0===|
+		|=*========*=|
+		|===x====x===|
+		|====xxxx====|
+		 |==========|
+		 |==========|
+		[Monarhul e determinat sa isi pastreze coroana!]
+		)";
+		}
+		
+	}
 };
 
-const int inamici[25][6] = {
+const int sablon[25][6] = {
 	{ 1,0,0,0,0,0 }, //1 - goblin
 	{ 2,0,0,0,0,0 }, //2 - 2 goblini
 	{ 0,1,0,0,0,0 }, //3 - capcaun
@@ -246,6 +298,84 @@ const int inamici[25][6] = {
 	{ 0,0,3,0,0,0 }, //23 - 3 lilieci
 	{ 0,0,0,0,3,0 }, //24 - 3 scheleti uriasi
 	{ 0,0,0,0,0,1 }  //25 - hydra
+};
+
+class Nivel {
+protected:
+	int nrNivel, dificultate;
+	Zona zona;
+	vector<inamic*> inamici;
+
+	void genereazaInamici() {
+		int grad = (int)zona;
+		const int* linie = sablon[nrNivel - 1];
+
+		for (int i = 0; i < linie[0]; i++) inamici.push_back(new Goblin(nrNivel, grad));
+		for (int i = 0; i < linie[1]; i++) inamici.push_back(new Capcaun(nrNivel, grad));
+		for (int i = 0; i < linie[2]; i++) inamici.push_back(new Liliac(nrNivel, grad));
+		for (int i = 0; i < linie[3]; i++) inamici.push_back(new ScheleteMag(nrNivel, grad));
+		for (int i = 0; i < linie[4]; i++) inamici.push_back(new ScheleteUrias(nrNivel, grad));
+		for (int i = 0; i < linie[5]; i++) inamici.push_back(new Hydra());
+	}
+
+public:
+	Nivel(int nrNivel, int dificultate) {
+		this->nrNivel = nrNivel;
+		this->dificultate = dificultate;
+
+		if (nrNivel >= 1 && nrNivel <= 5) {
+			this->zona = Padure;
+		}
+		else if (nrNivel >= 6 && nrNivel <= 10) {
+			this->zona = Desert;
+		}
+		else if (nrNivel >= 11 && nrNivel <= 15) {
+			this->zona = Tundra;
+		}
+		else if (nrNivel >= 16 && nrNivel <= 20) {
+			this->zona = Vulcan;
+		}
+		else if (nrNivel >= 21 && nrNivel <= 25) {
+			this->zona = Castel;
+		}
+
+		genereazaInamici();
+	}
+
+	Nivel(const Nivel&) = delete;
+	Nivel& operator=(const Nivel&) = delete;
+
+	void PrezNivel() {
+		cout << endl << "[Nivelul " << this->nrNivel << "]";
+		cout << endl << "[Zona:  " << afisZona(this->zona) << "]";
+		if (zona == 1) {
+			cout << endl << "[Auzi cum vantul trece prin frunzele copacilor pe masura ce batalia se intensifica.]";
+		}
+		else if (zona == 2) {
+			cout << endl << "[De la simturile ascutite de adrenalina, simti cum soarele iti arde pielea.]";
+		}
+		else if (zona == 3) {
+			cout << endl << "[Sangele din vene care a inceput sa fluxeze mai repede iti aduce adapost in potriva frigului.]";
+		}
+		else if (zona == 4) {
+			cout << endl << "[Caldura nu te mai afecteaza la fel de mult cand de gandesti cat de aproape esti de final.]";
+		}
+		else if (zona == 5) {
+			cout << endl << "[Esti doar la un pas departe de a salva lumea!]";
+		}
+
+		cout << endl << "[Inamici: " << inamici.size() << "]";
+
+		for (inamic* i : inamici) {
+			i->afisare();
+		}
+	}
+
+	~Nivel() {
+		for (inamic* i : inamici) {
+			delete i;
+		}
+	};
 };
 
 void OptiuniLupta() {
